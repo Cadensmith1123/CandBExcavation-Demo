@@ -1,7 +1,0 @@
-.DS_Store
-Thumbs.db
-desktop.ini
-*.log
-*.tmp
-.build_*.mjs
-node_modules/
