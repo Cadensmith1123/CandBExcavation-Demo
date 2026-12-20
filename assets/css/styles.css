@@ -483,8 +483,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
+  background-color: var(--white);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
 }
@@ -557,12 +556,19 @@ a:hover {
 .site-nav {
   display: none;
   position: fixed;
-  inset: var(--header-height) 0 0 0;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100vh - var(--header-height));
+  height: calc(100dvh - var(--header-height));
   background: var(--white);
-  padding: 1.25rem 1.25rem 5.5rem;
+  padding: 1.25rem 1.25rem 6rem;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   z-index: 999;
   border-top: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(8, 24, 39, 0.14);
 }
 
 .site-nav.is-open {
@@ -1323,8 +1329,14 @@ a:hover {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .area-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .area-list li {
