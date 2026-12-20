@@ -206,6 +206,12 @@ section[aria-label="Client testimonial"] {
   border-top: 1px solid #cfdbe6;
 }
 
+/* Alternate back to crisp white when preceded by a slate .section-surface */
+.section-surface + section[aria-label="Client testimonial"] {
+  background-color: var(--white);
+  border-top: 1px solid #cfdbe6;
+}
+
 /* Safeguard: prevent any two plain white sections from bleeding together */
 .section:not(.section-surface):not(.section-dark):not(.section-pine):not(.cta-band)
   + .section:not(.section-surface):not(.section-dark):not(.section-pine):not(.cta-band) {
