@@ -688,12 +688,19 @@ a:hover {
     display: flex;
     position: static;
     inset: auto;
+    max-height: none;
     padding: 0;
     overflow: visible;
     border: 0;
+    border-radius: 0;
+    box-shadow: none;
     background: transparent;
     align-items: center;
     gap: 0.5rem;
+  }
+
+  .nav-backdrop {
+    display: none !important;
   }
 
   .nav-list {
