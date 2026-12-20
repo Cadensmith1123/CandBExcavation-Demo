@@ -10,17 +10,44 @@
   const siteNav = document.querySelector(".site-nav");
 
   if (navToggle && siteNav) {
+    const menuIcon = navToggle.innerHTML;
+    const closeIcon =
+      '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>';
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(backdrop);
+
     const closeNav = () => {
       navToggle.setAttribute("aria-expanded", "false");
+      navToggle.setAttribute("aria-label", "Toggle navigation menu");
+      navToggle.innerHTML = menuIcon;
       siteNav.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
       document.body.style.overflow = "";
     };
 
     navToggle.addEventListener("click", () => {
       const expanded = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!expanded));
-      siteNav.classList.toggle("is-open", !expanded);
-      document.body.style.overflow = !expanded ? "hidden" : "";
+      if (expanded) {
+        closeNav();
+      } else {
+        navToggle.setAttribute("aria-expanded", "true");
+        navToggle.setAttribute("aria-label", "Close navigation menu");
+        navToggle.innerHTML = closeIcon;
+        siteNav.classList.add("is-open");
+        backdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+    });
+
+    backdrop.addEventListener("click", closeNav);
+
+    siteNav.querySelectorAll("a.nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (siteNav.classList.contains("is-open")) closeNav();
+      });
     });
 
     document.addEventListener("keydown", (event) => {
