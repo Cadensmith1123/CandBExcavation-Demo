@@ -200,6 +200,18 @@ a:hover {
   border-block: 1px solid #cfdbe6;
 }
 
+/* Give client testimonial bands distinct contrast on every service page */
+section[aria-label="Client testimonial"] {
+  background-color: #ebf1f6;
+  border-top: 1px solid #cfdbe6;
+}
+
+/* Safeguard: prevent any two plain white sections from bleeding together */
+.section:not(.section-surface):not(.section-dark):not(.section-pine):not(.cta-band)
+  + .section:not(.section-surface):not(.section-dark):not(.section-pine):not(.cta-band) {
+  border-top: 1px solid #d9e2ec;
+}
+
 .section-dark {
   background-color: var(--navy-950);
   color: #e6edf5;
